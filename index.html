@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru" data-tier="max">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="Демонстрационный сайт автомастерской Avto Elite. Диагностика, обслуживание и ремонт. Три версии сайта.">
+  <title>Avto Elite — автомастерская</title>
+  <link rel="icon" href="assets/icons/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/content.js"></script>
+  <script defer src="assets/js/shared.js"></script>
+  <script defer src="assets/js/catalog.js"></script>
+  <script defer src="assets/js/booking.js"></script>
+  <script defer src="assets/js/estimate.js"></script>
+  <script defer src="assets/js/workshop.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <aside class="preview-bar" aria-label="Демонстрация тарифов сайта">
+    <div class="wrap preview-inner">
+      <span class="preview-caption"><span class="preview-lamp"></span> Режим просмотра</span>
+      <div class="tiers" aria-label="Версия сайта">
+        <button type="button" data-tier-choice="base" aria-pressed="false">Базовый</button>
+        <button type="button" data-tier-choice="plus" aria-pressed="false">Расширенный</button>
+        <button type="button" data-tier-choice="max" aria-pressed="true">Максимальный</button>
+      </div>
+      <button class="compare-button" type="button" data-open="compare" aria-label="Сравнить"><span data-icon="compare"></span><span class="compare-label">Сравнить</span></button>
+    </div>
+  </aside>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="Avto Elite, на главную">
+        <img src="assets/icons/mark.svg" alt="" width="42" height="42">
+        <span><strong>AVTO <em>ELITE</em></strong><small>АВТОМАСТЕРСКАЯ</small></span>
+      </a>
+      <button type="button" class="menu-switch" aria-label="Открыть меню" aria-expanded="false" aria-controls="navigation"><span data-icon="menu"></span></button>
+      <nav id="navigation" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#workshop">Мастерская</a>
+        <a href="#prices" data-only="plus">Прайс</a>
+        <a href="#work" data-only="max">Разбор работ</a>
+        <a href="#estimate" data-only="max">Расчёт</a>
+        <a href="#faq" data-only="plus max">Вопросы</a>
+      </nav>
+      <button type="button" class="button button-outline header-book" data-book><span data-icon="calendar"></span>Записаться</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-photo"></div>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Диагностика · ТО · Ремонт</p>
+          <h1 id="hero-title"><span id="hero-title-main">Точность</span><br><em id="hero-title-accent">в каждой детали.</em></h1>
+          <p class="hero-lead" id="hero-lead">От планового ТО до сложного ремонта. Объясняем, что происходит с автомобилем, и согласуем работы до начала.</p>
+          <div class="actions">
+            <button type="button" class="button button-primary" data-book><span data-icon="calendar"></span>Записаться в сервис</button>
+            <a class="button button-light" id="hero-secondary" href="#services">Смотреть услуги</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap process">
+        <div><span class="process-icon" data-icon="scan"></span><span><strong>Проверяем</strong><small>Выясняем причину неисправности</small></span></div>
+        <div><span class="process-icon" data-icon="clipboard"></span><span><strong>Согласуем</strong><small>Объясняем объём работ и смету</small></span></div>
+        <div><span class="process-icon" data-icon="tool"></span><span><strong>Обслуживаем</strong><small>Проверяем автомобиль после ремонта</small></span></div>
+      </div>
+    </section>
+
+    <section id="advisor" class="advisor" data-only="max">
+      <div class="wrap advisor-inner">
+        <div><p class="eyebrow"><span></span> Подбор услуги</p><h2>Что беспокоит?</h2></div>
+        <div class="advisor-interactive">
+          <div class="symptoms" id="symptoms" aria-label="Симптомы автомобиля"></div>
+          <div class="advisor-result" id="advisor-result" hidden>
+            <div aria-live="polite"><strong id="advisor-title"></strong><p id="advisor-text"></p></div>
+            <button type="button" class="button button-primary" id="advisor-book" data-book>Выбрать услугу</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section services">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span></span> Чем поможем</p><h2>Услуги мастерской</h2></div>
+          <p>Выберите нужную услугу или начните с диагностики, если причина пока неизвестна.</p>
+        </div>
+        <div id="service-filters" class="filters" data-only="plus max" aria-label="Категории услуг"></div>
+        <div id="service-grid" class="service-grid"></div>
+        <noscript><p>Для фильтров, сравнения версий и формы записи включите JavaScript.</p></noscript>
+      </div>
+    </section>
+
+    <section id="prices" class="section prices" data-only="plus">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span></span> Стоимость работ</p><h2>Ориентиры цен</h2></div>
+          <p>Примеры стоимости работ для легкового автомобиля. Запчасти и расходники считаются отдельно.</p>
+        </div>
+        <div id="price-list" class="price-list"></div>
+      </div>
+    </section>
+
+    <section id="workshop" class="workshop" aria-labelledby="workshop-title">
+      <div class="workshop-visual"><img src="assets/images/shop.jpg" alt="Автомобиль на подъёмнике в сервисном боксе" loading="lazy" width="1000" height="670"></div>
+      <div class="workshop-copy">
+        <p class="eyebrow"><span></span> Мастерская</p>
+        <h2 id="workshop-title">Понятно, за что<br>вы платите.</h2>
+        <p>Вы описываете симптомы, мастер проверяет автомобиль и показывает, что требует внимания.</p>
+        <ul class="check-list" data-only="plus max">
+          <li><span data-icon="check"></span> Согласуем детали и стоимость перед ремонтом</li>
+          <li><span data-icon="check"></span> Расскажем, с чем можно подождать</li>
+          <li><span data-icon="check"></span> При выдаче объясним, что сделали</li>
+        </ul>
+        <button class="button button-primary" type="button" data-book>Обсудить с мастером</button>
+      </div>
+    </section>
+
+    <section id="work" class="section work" data-only="max">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span></span> Как проходит ремонт</p><h2>Разбор работ</h2></div>
+          <p>Три типичных обращения. Посмотрите, что мастер проверяет в каждом случае.</p>
+        </div>
+        <div class="work-tabs" id="work-tabs" aria-label="Примеры работ"></div>
+        <article class="work-feature">
+          <img id="work-image" src="assets/images/disc.jpg" width="1120" height="690" alt="" loading="lazy">
+          <div class="work-copy" aria-live="polite">
+            <h3 id="work-title"></h3>
+            <p id="work-description"></p>
+            <ol id="work-checks"></ol>
+            <button type="button" class="button button-primary" id="work-book" data-book>Записаться на проверку</button>
+          </div>
+        </article>
+        <p class="photo-caption">Стоковые фотографии иллюстрируют виды работ.</p>
+      </div>
+    </section>
+
+    <section id="estimate" class="section estimate" data-only="max">
+      <div class="wrap estimate-grid">
+        <div><p class="eyebrow"><span></span> Стоимость работ</p><h2>Прикиньте бюджет<br>до визита.</h2><p class="section-lead">Выберите услугу и тип автомобиля. Калькулятор покажет примерный диапазон.</p></div>
+        <div class="estimate-panel">
+          <label>Услуга<select id="estimate-service"></select></label>
+          <label>Тип автомобиля<select id="estimate-vehicle"><option value="1">Легковой автомобиль</option><option value="1.25">Кроссовер</option><option value="1.45">Внедорожник</option></select></label>
+          <div class="estimate-result"><span>Демо-расчёт за работу</span><output id="estimate-result" for="estimate-service estimate-vehicle" aria-live="polite"></output><small>Диапазон приведён для примера. Запчасти и расходники считаются отдельно.</small></div>
+          <button type="button" class="button button-primary" id="estimate-book" data-book>Перейти к записи</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section faq" data-only="plus max">
+      <div class="wrap faq-grid">
+        <div><p class="eyebrow"><span></span> Перед визитом</p><h2>Частые вопросы</h2></div>
+        <div>
+          <details><summary>Что указать при записи?</summary><p>Если знаете причину обращения, выберите услугу. При шуме, вибрации или ошибке на панели начните с диагностики и опишите, когда проявляется симптом.</p></details>
+          <details><summary>Когда я узнаю стоимость?</summary><p>Предварительную оценку можно обсудить при записи. Итоговый перечень согласуют после осмотра автомобиля.</p></details>
+          <details><summary>Можно приехать на плановое ТО?</summary><p>Да. При записи укажите марку, модель и пробег, чтобы мастер мог уточнить регламент обслуживания.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap closing-inner"><div><h2>Пора в сервис?</h2><p>Попробуйте форму онлайн-записи.</p></div><button type="button" class="button button-white" data-book><span data-icon="calendar"></span>Записаться в сервис</button></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="logo" href="#top" aria-label="Avto Elite, в начало"><img src="assets/icons/mark.svg" alt="" width="42" height="42"><span><strong>AVTO <em>ELITE</em></strong><small>АВТОМАСТЕРСКАЯ</small></span></a>
+      <p>Avto Elite · Демонстрация сайта</p>
+      <button type="button" class="compare-button" data-open="compare"><span data-icon="compare"></span>Сравнить версии сайта</button>
+    </div>
+  </footer>
+
+  <dialog id="compare-dialog" aria-labelledby="compare-title">
+    <div class="dialog-shell compare-shell">
+      <button type="button" class="close" data-close aria-label="Закрыть сравнение"><span data-icon="close"></span></button>
+      <p class="eyebrow"><span></span> Avto Elite</p>
+      <h2 id="compare-title">Три версии сайта</h2>
+      <div class="compare-grid">
+        <article><h3>Базовый</h3><p>Короткий путь к обратному звонку.</p><ul><li>Компактный первый экран</li><li>Три услуги в списке</li><li>Форма из двух полей</li></ul><button type="button" class="button button-outline" data-tier-choice="base">Открыть</button></article>
+        <article><h3>Расширенный</h3><p>Каталог для выбора конкретной услуги.</p><ul><li>Шесть услуг с фильтрами</li><li>Карточки с составом работ</li><li>Прайс, FAQ и запись на услугу</li></ul><button type="button" class="button button-outline" data-tier-choice="plus">Открыть</button></article>
+        <article><h3>Максимальный</h3><p>От симптома до выбора времени визита.</p><ul><li>Подбор услуги по симптому</li><li>Фотогалерея разборов и калькулятор</li><li>Демо-расписание и запись в три шага</li></ul><button type="button" class="button button-primary" data-tier-choice="max">Открыть</button></article>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="service-dialog" aria-labelledby="service-title">
+    <div class="dialog-shell">
+      <button type="button" class="close" data-close aria-label="Закрыть услугу"><span data-icon="close"></span></button>
+      <p class="eyebrow"><span></span> Состав услуги</p>
+      <h2 id="service-title"></h2>
+      <p class="service-dialog-description" id="service-description"></p>
+      <ul class="service-checks" id="service-checks"></ul>
+      <p class="service-price-hint" id="service-price-hint"></p>
+      <button type="button" class="button button-primary" id="service-book" data-book>Записаться на услугу</button>
+    </div>
+  </dialog>
+
+  <dialog id="booking-dialog" aria-labelledby="booking-title">
+    <div class="dialog-shell">
+      <button type="button" class="close" data-close aria-label="Закрыть запись"><span data-icon="close"></span></button>
+      <p class="eyebrow"><span></span> Демо-запись</p>
+      <h2 id="booking-title">Запись в сервис</h2>
+      <form id="booking-form">
+        <p class="form-note">Тестовый интерфейс. Заявка доступна только в этом окне.</p>
+        <p id="booking-step" class="booking-step" hidden></p>
+        <div id="booking-details" class="field-stack">
+          <label>Услуга<select id="booking-service" name="service"></select></label>
+          <label id="car-field">Автомобиль<input id="booking-car" name="car" maxlength="80" placeholder="Например, Kia Rio, 2019"></label>
+        </div>
+        <div id="booking-slot" class="field-stack" hidden>
+          <p class="form-note">Время показано для примера.</p>
+          <div><label for="booking-day">День визита</label><select id="booking-day" name="day"></select></div>
+          <div><label for="booking-time">Время</label><select id="booking-time" name="time"></select></div>
+        </div>
+        <div id="booking-contact" class="field-stack">
+          <label>Имя<input name="name" autocomplete="given-name" placeholder="Ваше имя" maxlength="80" required></label>
+          <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" maxlength="30" required></label>
+        </div>
+        <div class="actions form-actions">
+          <button class="button button-outline" id="booking-back" type="button" hidden>Назад</button>
+          <button class="button button-primary" id="booking-next" type="button" hidden>Продолжить</button>
+          <button class="button button-primary" id="booking-submit" type="submit">Сформировать заявку</button>
+        </div>
+      </form>
+      <div id="booking-result" hidden>
+        <p id="booking-summary"></p>
+        <button type="button" class="button button-primary" data-close>Готово</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
